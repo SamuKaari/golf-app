@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="fi">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no" />
+<meta name="theme-color" content="#1d3a2a" />
+<title>Golf App</title>
+<meta name="apple-mobile-web-app-capable" content="yes" />
+<meta name="mobile-web-app-capable" content="yes" />
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+<meta name="apple-mobile-web-app-title" content="Golf" />
+<link rel="manifest" href="./manifest.webmanifest" />
+<link rel="icon" type="image/png" sizes="32x32" href="./icons/icon-32.png" />
+<link rel="icon" type="image/png" sizes="192x192" href="./icons/icon-192.png" />
+<link rel="apple-touch-icon" href="./icons/apple-touch-icon.png" />
+<link rel="apple-touch-icon" sizes="180x180" href="./icons/apple-touch-icon.png" />
+<link rel="apple-touch-icon" sizes="167x167" href="./icons/apple-touch-icon-167.png" />
+<link rel="apple-touch-icon" sizes="152x152" href="./icons/apple-touch-icon-152.png" />
+  <script type="module" crossorigin src="./assets/index-VLmo21ah.js"></script>
+  <link rel="stylesheet" crossorigin href="./assets/index-CrbBJDXw.css">
+</head>
+<body>
+<div id="app">
+  <header id="top">
+    <button id="prev" class="nav" aria-label="Edellinen väylä">‹</button>
+    <div id="holeinfo">
+      <select id="courseSel" aria-label="Kenttä"></select>
+      <div id="holenum">Väylä –</div>
+      <div id="holemeta">Par – · Hcp – · – m</div>
+    </div>
+    <button id="next" class="nav" aria-label="Seuraava väylä">›</button>
+  </header>
+  <div id="mapwrap">
+    <div id="updateBar" hidden role="status">
+      <span>Uusi versio saatavilla – </span><button type="button" id="updateBtn">Päivitä</button>
+    </div>
+    <div id="fabs">
+      <button id="modeBtn" class="fab" title="GPS / simulointi">📍</button>
+      <button id="fitBtn" class="fab" title="Keskitä väylä">⤢</button>
+      <button id="btn3d" class="fab fab-text" title="3D-näkymä">3D</button>
+    </div>
+    <aside id="dpanel" aria-live="polite">
+      <div class="dp-row"><span class="dp-l">TAAKSE</span><span id="dBack" class="dp-v">–</span></div>
+      <div class="dp-row dp-main"><span class="dp-l">KESKELLE</span><span id="dCenter" class="dp-v">–</span></div>
+      <div class="dp-row"><span class="dp-l">ETEEN</span><span id="dFront" class="dp-v">–</span></div>
+      <div id="dElev" class="dp-elev">–</div>
+      <div id="dPlays" class="dp-plays">–</div>
+      <div class="dp-shot">
+        <div id="dTarget" class="dp-target">–</div>
+        <div id="dClub" class="dp-club">–</div>
+        <div id="dRemain" class="dp-remain"></div>
+        <div id="dCaddie" class="dp-caddie" hidden></div>
+      </div>
+    </aside>
+    <div id="modeLabel"></div>
+    <button id="infoBtn" aria-label="Tietolähteet ja lisenssit">i</button>
+    <div id="toast"></div>
+  </div>
+
+  <section id="panel">
+    <div id="hazards"></div>
+    <div id="clubrow"></div>
+    <div id="actions">
+      <button id="markBtn" class="act">Kuittaa paikka</button>
+      <button id="scoreBtn" class="act">Tulos</button>
+      <button id="voiceBtn" class="act">🔇 Äänet</button>
+      <button id="bagBtn" class="act">Mailat<span id="bagBadge" class="badge" hidden>0</span></button>
+    </div>
+  </section>
+
+  <div id="bagView" class="sheet" hidden>
+    <div class="sheet-top"><div class="sheet-head"><b>Mailat</b><button id="bagClose">Sulje</button></div>
+    <div id="bagTabs" class="tabs"><button data-tab="mitat" class="on">Omat mitat</button><button data-tab="asetukset">Asetukset</button></div></div>
+    <div id="bagBody"></div>
+  </div>
+
+  <div id="scoreView" class="sheet" hidden>
+    <div class="sheet-top"><div class="sheet-head"><b>Tulos</b><button id="scoreClose">Sulje</button></div>
+    <div id="scoreTabs" class="tabs"><button data-tab="kierros" class="on">Kierros</button><button data-tab="rekisteri">Rekisteri</button></div></div>
+    <div id="scoreBody"></div>
+  </div>
+
+  <div id="view3d" hidden>
+    <div id="c3d"></div>
+    <div class="v3bar">
+      <span id="v3title">3D</span>
+      <label><input type="checkbox" id="exag" checked /> Korkeus ×2</label>
+      <button id="close3d">Sulje</button>
+    </div>
+    <aside id="v3hud" aria-live="polite"></aside>
+  </div>
+
+  <div id="gtoast" role="status"></div>
+  <div id="infoView" class="modal" hidden>
+    <div class="modal-card" role="dialog" aria-label="Tietolähteet">
+      <div class="sheet-head"><b>Tietolähteet ja lisenssit</b><button id="infoClose">Sulje</button></div>
+      <p><b>Kartta-aineisto</b> © <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap-tekijät</a>, lisenssi <a href="https://opendatacommons.org/licenses/odbl/" target="_blank" rel="noopener">ODbL 1.0</a>.</p>
+      <p><b>Korkeusmalli 2 m ja ortokuva</b> © <a href="https://www.maanmittauslaitos.fi/avoindata" target="_blank" rel="noopener">Maanmittauslaitos</a>, lisenssi <a href="https://creativecommons.org/licenses/by/4.0/deed.fi" target="_blank" rel="noopener">CC BY 4.0</a> (aineisto haettu <a href="https://kartat.kapsi.fi/" target="_blank" rel="noopener">kartat.kapsi.fi</a>-peilistä, käsitelty: puusto, rinnevarjostus ja korkeuskäyrät johdettu).</p>
+      <p class="muted">Kartta on piirretty itse aineistojen pohjalta. Etäisyydet ja väylägeometria ovat likimääräisiä.</p>
+    </div>
+  </div>
+</div>
+</body>
+</html>
