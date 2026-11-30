@@ -1,15 +1,20 @@
-/* golf-app service worker 792bc201cb28 */
-const CACHE = 'golf-792bc201cb28';
+/* golf-app service worker 07aa318bb4b5 */
+const CACHE = 'golf-07aa318bb4b5';
 const PRECACHE = [
-  "./assets/index-CrbBJDXw.css",
-  "./assets/index-av9fB5xV.js",
-  "./assets/view3d-C4x5iBvz.js",
+  "./assets/index-8-lTh06j.js",
+  "./assets/index-Cn4AeKq2.css",
+  "./assets/plus-jakarta-sans-latin-ext-wght-normal-DmpS2jIq.woff2",
+  "./assets/plus-jakarta-sans-latin-wght-normal-eXO_dkmS.woff2",
+  "./assets/plus-jakarta-sans-vietnamese-wght-normal-qRpaaN48.woff2",
+  "./assets/view3d-C6khLn9P.js",
   "./data/course.json",
   "./data/elev.bin",
   "./data/hillshade.png",
+  "./data/smooth.json",
   "./data/veikkola/course.json",
   "./data/veikkola/elev.bin",
   "./data/veikkola/hillshade.png",
+  "./data/veikkola/smooth.json",
   "./icons/apple-touch-icon-152.png",
   "./icons/apple-touch-icon-167.png",
   "./icons/apple-touch-icon.png",

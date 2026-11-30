@@ -3,11 +3,12 @@
 <head>
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no" />
-<meta name="theme-color" content="#1d3a2a" />
+<meta name="theme-color" content="#D9F2E3" />
+<meta name="color-scheme" content="light dark" />
 <title>Golf App</title>
 <meta name="apple-mobile-web-app-capable" content="yes" />
 <meta name="mobile-web-app-capable" content="yes" />
-<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+<meta name="apple-mobile-web-app-status-bar-style" content="default" />
 <meta name="apple-mobile-web-app-title" content="Golf" />
 <link rel="manifest" href="./manifest.webmanifest" />
 <link rel="icon" type="image/png" sizes="32x32" href="./icons/icon-32.png" />
@@ -16,21 +17,22 @@
 <link rel="apple-touch-icon" sizes="180x180" href="./icons/apple-touch-icon.png" />
 <link rel="apple-touch-icon" sizes="167x167" href="./icons/apple-touch-icon-167.png" />
 <link rel="apple-touch-icon" sizes="152x152" href="./icons/apple-touch-icon-152.png" />
-  <script type="module" crossorigin src="./assets/index-av9fB5xV.js"></script>
-  <link rel="stylesheet" crossorigin href="./assets/index-CrbBJDXw.css">
+  <script type="module" crossorigin src="./assets/index-8-lTh06j.js"></script>
+  <link rel="stylesheet" crossorigin href="./assets/index-Cn4AeKq2.css">
 </head>
 <body>
+<a class="skip" href="#mapwrap">Siirry sisältöön</a>
 <div id="app">
   <header id="top">
     <button id="prev" class="nav" aria-label="Edellinen väylä">‹</button>
     <div id="holeinfo">
-      <select id="courseSel" aria-label="Kenttä"></select>
+      <div id="courseName" aria-hidden="true"></div><select id="courseSel" aria-label="Kenttä"></select>
       <div id="holenum">Väylä –</div>
       <div id="holemeta">Par – · Hcp – · – m</div>
     </div>
     <button id="next" class="nav" aria-label="Seuraava väylä">›</button>
   </header>
-  <div id="mapwrap">
+  <div id="mapwrap" tabindex="-1">
     <div id="updateBar" hidden role="status">
       <span>Uusi versio saatavilla – </span><button type="button" id="updateBtn">Päivitä</button>
     </div>
@@ -52,24 +54,27 @@
         <div id="dCaddie" class="dp-caddie" hidden></div>
       </div>
     </aside>
+    <button id="voiceBtn" class="fab" aria-label="Äänet pois" title="Äänet">🔇</button>
+    <span id="offlineBadge" role="status" hidden>Ei yhteyttä</span>
     <div id="modeLabel"></div>
-    <button id="infoBtn" aria-label="Tietolähteet ja lisenssit">i</button>
+    <button id="infoBtn" aria-label="Tietolähteet ja lisenssit"><span>i</span></button>
     <div id="toast"></div>
   </div>
 
   <section id="panel">
     <div id="hazards"></div>
-    <div id="clubrow"></div>
-    <div id="actions">
-      <button id="markBtn" class="act">Kuittaa paikka</button>
-      <button id="scoreBtn" class="act">Tulos</button>
-      <button id="voiceBtn" class="act">🔇 Äänet</button>
-      <button id="bagBtn" class="act">Mailat<span id="bagBadge" class="badge" hidden>0</span></button>
-    </div>
+    <div id="shotrow"><div id="clubrow"></div><button id="markBtn" class="act">Kuittaa paikka</button></div>
+    <nav id="tabbar" aria-label="Päävalikko">
+      <span class="viiva" aria-hidden="true"></span>
+      <button id="navKartta" class="kohta" data-nav="kartta" aria-current="page"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="o" d="M9 4 3 6v14l6-2 6 2 6-2V4l-6 2-6-2Zm0 0v14m6-12v14"/><path class="f" d="M9 4 3 6v14l6-2V4Zm1.6 0v14l4.8 1.6V5.6L10.6 4ZM17 5.4v14l4-1.4V4l-4 1.4Z"/></svg><span>Kartta</span></button>
+      <button id="scoreBtn" class="kohta" data-nav="tulos"><svg viewBox="0 0 24 24" aria-hidden="true"><g class="o"><rect x="4" y="3" width="16" height="18" rx="2.5"/><path d="M8 8h8M8 12h8M8 16h5"/></g><path class="f" d="M6.5 3h11A2.5 2.5 0 0 1 20 5.5v13a2.5 2.5 0 0 1-2.5 2.5h-11A2.5 2.5 0 0 1 4 18.5v-13A2.5 2.5 0 0 1 6.5 3Zm1.5 4.1a.9.9 0 0 0 0 1.8h8a.9.9 0 0 0 0-1.8Zm0 4a.9.9 0 0 0 0 1.8h8a.9.9 0 0 0 0-1.8Zm0 4a.9.9 0 0 0 0 1.8h5a.9.9 0 0 0 0-1.8Z"/></svg><span>Tulos</span></button>
+      <button id="bagBtn" class="kohta" data-nav="mailat"><svg viewBox="0 0 24 24" aria-hidden="true"><g class="o"><path d="M7 3v13.5M7 16.5c0 2 1.5 3.5 4.5 3.5 2 0 3-1 3-2s-1-1.6-2.6-1.6H7"/><circle cx="17" cy="6" r="2.4"/></g><g class="f"><path d="M6 3h2v12.5h3.9c2.2 0 3.6 1.1 3.6 2.6S14 21 11.5 21C8 21 6 19.2 6 16.5Z"/><circle cx="17" cy="6" r="3"/></g></svg><span>Mailat</span><span id="bagBadge" class="badge" hidden>0</span></button>
+      <button id="navAsetukset" class="kohta" data-nav="asetukset"><svg viewBox="0 0 24 24" aria-hidden="true"><g class="o"><circle cx="12" cy="12" r="3"/><path d="M12 2.8v2.4M12 18.8v2.4M2.8 12h2.4M18.8 12h2.4M5.5 5.5l1.7 1.7M16.8 16.8l1.7 1.7M5.5 18.5l1.7-1.7M16.8 7.2l1.7-1.7"/></g><path class="f" d="M12 7.2a4.8 4.8 0 1 1 0 9.6 4.8 4.8 0 0 1 0-9.6ZM11 2h2v3.4h-2Zm0 16.6h2V22h-2ZM2 11h3.4v2H2Zm16.6 0H22v2h-3.4ZM4.8 6.2l1.4-1.4 2.4 2.4-1.4 1.4Zm10.6 10.6 1.4-1.4 2.4 2.4-1.4 1.4ZM4.8 17.8l2.4-2.4 1.4 1.4-2.4 2.4Zm10.6-10.6 2.4-2.4 1.4 1.4-2.4 2.4Z"/></svg><span>Asetukset</span></button>
+    </nav>
   </section>
 
   <div id="bagView" class="sheet" hidden>
-    <div class="sheet-top"><div class="sheet-head"><b>Mailat</b><button id="bagClose">Sulje</button></div>
+    <div class="sheet-top"><div class="sheet-head"><b id="bagTitle">Mailat</b><button id="bagClose">Sulje</button></div>
     <div id="bagTabs" class="tabs"><button data-tab="mitat" class="on">Omat mitat</button><button data-tab="asetukset">Asetukset</button></div></div>
     <div id="bagBody"></div>
   </div>
@@ -91,6 +96,14 @@
   </div>
 
   <div id="gtoast" role="status"></div>
+  <div id="keypad" class="modal" hidden>
+    <div class="modal-card kp-card" role="dialog" aria-label="Lyöntien syöttö">
+      <div class="kp-head"><button type="button" class="kp-nav" data-kp="prev" aria-label="Edellinen väylä">‹</button><div><b id="kpTitle">Väylä –</b><small id="kpSub"></small></div><button type="button" class="kp-nav" data-kp="next" aria-label="Seuraava väylä">›</button></div>
+      <div id="kpConfirm" class="kp-confirm" hidden></div>
+      <div class="kp-grid" id="kpGrid"></div>
+      <div class="kp-foot"><button type="button" data-kp="clear">Tyhjennä</button><button type="button" data-kp="close">Valmis</button></div>
+    </div>
+  </div>
   <div id="infoView" class="modal" hidden>
     <div class="modal-card" role="dialog" aria-label="Tietolähteet">
       <div class="sheet-head"><b>Tietolähteet ja lisenssit</b><button id="infoClose">Sulje</button></div>
