@@ -1,9 +1,9 @@
-/* golf-app service worker 9a7f0ad36d17 */
-const CACHE = 'golf-9a7f0ad36d17';
+/* golf-app service worker 792bc201cb28 */
+const CACHE = 'golf-792bc201cb28';
 const PRECACHE = [
   "./assets/index-CrbBJDXw.css",
-  "./assets/index-VLmo21ah.js",
-  "./assets/view3d-tDm--I-X.js",
+  "./assets/index-av9fB5xV.js",
+  "./assets/view3d-C4x5iBvz.js",
   "./data/course.json",
   "./data/elev.bin",
   "./data/hillshade.png",
