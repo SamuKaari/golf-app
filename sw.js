@@ -1,12 +1,12 @@
-/* golf-app service worker 07aa318bb4b5 */
-const CACHE = 'golf-07aa318bb4b5';
+/* golf-app service worker 913bdd8eb82e */
+const CACHE = 'golf-913bdd8eb82e';
 const PRECACHE = [
-  "./assets/index-8-lTh06j.js",
-  "./assets/index-Cn4AeKq2.css",
+  "./assets/index-BMkQRCeB.css",
+  "./assets/index-BzeVeQIj.js",
   "./assets/plus-jakarta-sans-latin-ext-wght-normal-DmpS2jIq.woff2",
   "./assets/plus-jakarta-sans-latin-wght-normal-eXO_dkmS.woff2",
   "./assets/plus-jakarta-sans-vietnamese-wght-normal-qRpaaN48.woff2",
-  "./assets/view3d-C6khLn9P.js",
+  "./assets/view3d-Cjc-xJgf.js",
   "./data/course.json",
   "./data/elev.bin",
   "./data/hillshade.png",
