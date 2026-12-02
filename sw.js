@@ -1,14 +1,17 @@
-/* golf-app service worker 8899f0c7039f */
-const CACHE = 'golf-8899f0c7039f';
+/* golf-app service worker 254ae84d4e6b */
+const CACHE = 'golf-254ae84d4e6b';
 const PRECACHE = [
-  "./assets/index-n6yJTfxQ.css",
-  "./assets/index-vfXK0Hw5.js",
+  "./assets/flight-C4hHbECK.js",
+  "./assets/index-BzLuOCCl.js",
+  "./assets/index-Uh29yoWt.css",
   "./assets/plus-jakarta-sans-latin-ext-wght-normal-DmpS2jIq.woff2",
   "./assets/plus-jakarta-sans-latin-wght-normal-eXO_dkmS.woff2",
   "./assets/plus-jakarta-sans-vietnamese-wght-normal-qRpaaN48.woff2",
-  "./assets/view3d-eAeeLDDc.js",
+  "./assets/puttview-DrEFJpNs.js",
+  "./assets/view3d-DcWcIryh.js",
   "./data/course.json",
   "./data/elev.bin",
+  "./data/greens.json",
   "./data/hillshade.png",
   "./data/smooth.json",
   "./data/veikkola/course.json",
